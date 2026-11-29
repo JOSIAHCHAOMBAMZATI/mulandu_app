@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="Mulandu court case management">
+  <title>Mulandu | Court Management</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Mulandu home"><span class="brand-mark">M</span><span>Mulandu<small>COURT MANAGEMENT</small></span></a>
+    <span class="topbar-note">Case records workspace</span>
+  </header>
+
+  <main class="page-shell">
+    <section id="auth-view" class="auth-layout">
+      <div class="intro-panel">
+        <p class="eyebrow">CASE MANAGEMENT, MADE CLEAR</p>
+        <h1>Keep every case<br><span>in its right place.</span></h1>
+        <p class="intro-copy">A simple workspace for recording, reviewing and tracking court cases.</p>
+        <ul class="feature-list">
+          <li><span>✓</span> Organised case records</li>
+          <li><span>✓</span> Secure account access</li>
+          <li><span>✓</span> Status and filing-date tracking</li>
+        </ul>
+      </div>
+      <section class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button id="login-tab" class="tab active" type="button" role="tab" aria-selected="true">Sign in</button>
+          <button id="register-tab" class="tab" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <h2 id="auth-title">Welcome back</h2>
+        <p id="auth-subtitle" class="muted">Sign in to continue to your workspace.</p>
+        <form id="auth-form">
+          <label id="name-field" class="field hidden">Full name
+            <input id="full-name" name="full_name" autocomplete="name" maxlength="160" placeholder="Your full name">
+          </label>
+          <label class="field">Email address
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com">
+          </label>
+          <label class="field">Password
+            <input id="password" name="password" type="password" autocomplete="current-password" required minlength="10" placeholder="At least 10 characters">
+          </label>
+          <p id="auth-message" class="form-message" role="alert" aria-live="polite"></p>
+          <button id="auth-submit" class="button primary full" type="submit">Sign in</button>
+        </form>
+        <p class="fine-print">Use an account provided for your authorised work. Do not share your password.</p>
+      </section>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="workspace-heading">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h1>Case overview</h1><p id="welcome-text" class="muted">Your case records in one place.</p></div>
+        <button id="logout-button" class="button secondary" type="button">Sign out</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total cases</span><strong id="total-count">0</strong></article>
+        <article class="stat-card"><span>Open cases</span><strong id="open-count">0</strong></article>
+        <article class="stat-card"><span>Pending cases</span><strong id="pending-count">0</strong></article>
+        <article class="stat-card"><span>Closed cases</span><strong id="closed-count">0</strong></article>
+      </div>
+      <div class="content-grid">
+        <section class="panel form-panel">
+          <div class="panel-heading"><div><p class="eyebrow">CASE REGISTER</p><h2 id="case-form-title">Add a case</h2></div></div>
+          <form id="case-form">
+            <label class="field">Case title<input id="case-title" required maxlength="250" placeholder="Enter case title"></label>
+            <label class="field">Case type<input id="case-type" required maxlength="100" placeholder="e.g. Civil, Criminal, Family"></label>
+            <label class="field">Court<input id="court" required maxlength="180" placeholder="Court name"></label>
+            <label class="field">Filing date<input id="filing-date" type="date"></label>
+            <label class="field">Description<textarea id="description" rows="4" placeholder="Brief case notes (avoid unnecessary sensitive information)"></textarea></label>
+            <p id="case-message" class="form-message" role="alert" aria-live="polite"></p>
+            <div class="button-row"><button id="save-case" class="button primary" type="submit">Save case</button><button id="cancel-edit" class="button secondary hidden" type="button">Cancel</button></div>
+          </form>
+        </section>
+        <section class="panel cases-panel">
+          <div class="panel-heading cases-heading"><div><p class="eyebrow">RECORDS</p><h2>Recent cases</h2></div><span id="case-count-label" class="count-label">0 records</span></div>
+          <label class="search-field"><span aria-hidden="true">⌕</span><input id="case-search" type="search" placeholder="Search title, court or case type" aria-label="Search cases"></label>
+          <div id="cases-list" class="cases-list"><div class="empty-state">Loading your cases…</div></div>
+        </section>
+      </div>
+      <p class="workspace-footnote">Keep access limited to authorised users. Follow your organisation's records-retention and privacy procedures.</p>
+    </section>
+  </main>
+  <footer class="footer">Mulandu Court Management <span>•</span> Release 1</footer>
+</body>
+</html>
