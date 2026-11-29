@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
+const { after } = require("node:test");
 const request = require("supertest");
 
 process.env.DATABASE_URL = process.env.DATABASE_URL || "postgresql://test:test@127.0.0.1:5432/test";
@@ -9,6 +10,8 @@ process.env.JWT_SECRET = process.env.JWT_SECRET || "test-secret-that-is-long-eno
 const app = require("../backend/app");
 const pool = require("../backend/db/pool");
 const initializeDatabase = require("../backend/db/init");
+
+after(async () => { await pool.end(); });
 
 test("PostgreSQL schema and authenticated case lifecycle work end-to-end", async () => {
   await initializeDatabase();
