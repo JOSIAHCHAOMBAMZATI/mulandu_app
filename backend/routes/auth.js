@@ -3,6 +3,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const rateLimit = require("express-rate-limit");
 const pool = require("../db/pool");
+const requireAuth = require("../middleware/auth");
 
 const router = express.Router();
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: "draft-7", legacyHeaders: false });
@@ -54,6 +55,17 @@ router.post("/login", authLimiter, async (req, res, next) => {
   } catch (error) {
     return next(error);
   }
+});
+
+router.get("/me", requireAuth, async (req, res, next) => {
+  try {
+    const result = await pool.query(
+      "SELECT user_id, full_name, email, role FROM users WHERE user_id = $1",
+      [req.user.sub]
+    );
+    if (!result.rowCount) return res.status(401).json({ error: "Account no longer exists." });
+    return res.json({ user: result.rows[0] });
+  } catch (error) { return next(error); }
 });
 
 module.exports = router;
