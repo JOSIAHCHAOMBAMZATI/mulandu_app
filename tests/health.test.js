@@ -12,8 +12,20 @@ test("GET /api/health returns a healthy response without requiring a database qu
   assert.deepEqual(response.body, { status: "ok" });
 });
 
-test("GET / returns the Mulandu service identity", async () => {
+test("GET / serves the Mulandu browser application", async () => {
   const response = await request(app).get("/");
   assert.equal(response.status, 200);
-  assert.equal(response.body.app, "Mulandu Court Management System");
+  assert.match(response.headers["content-type"], /text\/html/);
+  assert.match(response.text, /Mulandu/);
+});
+
+test("case records require authentication", async () => {
+  const response = await request(app).get("/api/cases");
+  assert.equal(response.status, 401);
+  assert.equal(response.body.error, "Authentication required.");
+});
+
+test("current-user endpoint requires authentication", async () => {
+  const response = await request(app).get("/api/auth/me");
+  assert.equal(response.status, 401);
 });
