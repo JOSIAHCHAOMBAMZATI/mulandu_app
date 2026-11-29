@@ -13,6 +13,24 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: mulandu_test
+          POSTGRES_USER: mulandu
+          POSTGRES_PASSWORD: test-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mulandu -d mulandu_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://mulandu:test-password@localhost:5432/mulandu_test
+      JWT_SECRET: ci-test-secret-that-is-long-enough-for-test-runs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
